@@ -1,5 +1,6 @@
 import ChecklistInteractions from "./checklist-interactions";
 import { sections, statuses } from "./checklist-data";
+import { description, siteName, siteUrl } from "./seo";
 
 let checkNumber = 0;
 const checklist = sections.map(({ name, checks }, index) => ({
@@ -8,6 +9,16 @@ const checklist = sections.map(({ name, checks }, index) => ({
   checks: checks.map((label) => ({ id: `check-${++checkNumber}`, label })),
 }));
 const totalChecks = checkNumber;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: siteName,
+  description,
+  applicationCategory: "DeveloperApplication",
+  inLanguage: "en",
+  isAccessibleForFree: true,
+  ...(siteUrl && { url: siteUrl }),
+};
 
 function ChecklistSection({ section }) {
   return (
@@ -36,10 +47,16 @@ function ChecklistSection({ section }) {
 export default function ChecklistPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="hero">
         <div>
           <h1>UI Developer Checklist</h1>
-          <p>Check your UI changes before opening a pull request.</p>
+          <p>Review responsive layouts, accessibility, performance, and AEM UI before opening a pull request.</p>
         </div>
         <div className="progress-panel">
           <strong>Progress</strong>

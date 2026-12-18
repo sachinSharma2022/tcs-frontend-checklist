@@ -1,8 +1,23 @@
 import "./globals.css";
+import { description, shareImage, siteName, siteUrl, title } from "./seo";
 
 export const metadata = {
-  title: "UI Developer Checklist",
-  description: "Check your UI changes before opening a pull request.",
+  title,
+  description,
+  ...(siteUrl && { alternates: { canonical: siteUrl } }),
+  openGraph: {
+    type: "website",
+    title,
+    description,
+    siteName,
+    ...(siteUrl && { url: siteUrl, images: [shareImage] }),
+  },
+  twitter: {
+    card: shareImage ? "summary_large_image" : "summary",
+    title,
+    description,
+    ...(shareImage && { images: [shareImage] }),
+  },
 };
 
 export default function RootLayout({ children }) {
