@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Developer Checklist</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #211836;
+  --muted: #594d6b;
+  --line: #e4ddee;
+  --control-border: #8c809e;
+  --paper: #fff;
+  --tint: #f3eef9;
+  --accent: #5730a3;
+  --accent-dark: #28124c;
+  --shadow: 0 .4rem 1.4rem #28124c0a;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--tint);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+main { width: min(76rem, 100% - 2rem); margin: clamp(1rem, 4vw, 3rem) auto 4rem; }
+h1, h2, p { margin: 0; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .52fr);
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(1.3rem, 4vw, 3.25rem);
+  border-radius: 1.5rem;
+  color: #fff;
+  background:
+    repeating-radial-gradient(circle at 96% 122%, transparent 0 2rem, #ffffff28 2rem calc(2rem + 1px), transparent calc(2rem + 1px) 2.4rem),
+    linear-gradient(122deg, var(--accent-dark) 12%, var(--accent) 100%);
+  box-shadow: 0 .75rem 1.8rem #28124c34;
+}
+h1 { font-size: clamp(2.15rem, 5.8vw, 4.25rem); line-height: 1.02; font-weight: 780; letter-spacing: -.058em; }
+.hero p { margin-top: .85rem; color: var(--tint); }
+.progress-panel { padding: 1rem 1.15rem; border-radius: 1rem; background: var(--tint); color: var(--ink); }
+.progress-panel strong { font-size: .96rem; }
+progress { display: block; width: 100%; height: .6rem; margin: .65rem 0 .55rem; border: 0; border-radius: 2rem; background: var(--line); appearance: none; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+#metrics { font-size: .86rem; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 14.75rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 1.8rem); margin-top: 1.45rem; }
+nav {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: .48rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+nav strong { margin: .15rem .35rem .3rem; font-size: .95rem; }
+nav a {
+  display: grid;
+  grid-template-columns: .5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.85rem;
+  padding: .5rem .55rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+nav a::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+nav a[aria-current="location"]::before { background: var(--paper); }
+nav a:hover { border-color: var(--accent); background: var(--tint); }
+nav a[aria-current="location"] { background: var(--accent); color: #fff; }
+.section-count { padding: .14rem .38rem; border-radius: 1rem; background: var(--tint); color: var(--accent); font-size: .74rem; font-variant-numeric: tabular-nums; }
+nav a[aria-current="location"] .section-count { background: var(--paper); }
+
+.panel { margin-bottom: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--paper); box-shadow: var(--shadow); scroll-margin-top: 1rem; }
+.panel h2 {
+  padding: .9rem clamp(.9rem, 2.4vw, 1.4rem);
+  border-bottom: 1px solid var(--line);
+  border-inline-start: .3rem solid var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 1.22rem;
+  letter-spacing: -.02em;
+}
+.meta, .notes, .actions { padding: 1rem clamp(.9rem, 2.4vw, 1.4rem); }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.meta label, .notes label { display: block; font-weight: 650; }
+.meta input, .notes textarea { display: block; width: 100%; margin-top: .35rem; padding: .65rem .7rem; border: 1px solid var(--control-border); border-radius: .55rem; background: var(--paper); color: var(--ink); font: inherit; }
+.notes textarea { min-height: 6rem; resize: vertical; }
+.help { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+
+.check { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .55rem 1rem; padding: .8rem clamp(.9rem, 2.4vw, 1.4rem); border-bottom: 1px solid var(--line); }
+.check:last-child { border-bottom: 0; }
+.check-name { font-weight: 560; }
+.options { display: flex; flex-wrap: wrap; gap: .35rem; }
+.options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  min-height: 2.75rem;
+  padding: .38rem .56rem;
+  border: 1px solid var(--control-border);
+  border-radius: .65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .83rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.options label:hover { border-color: var(--ink); }
+.options label:has(:checked) { border-color: var(--ink); background: var(--accent); color: #fff; }
+.options input { flex: none; width: .95rem; height: .95rem; margin: 0; accent-color: var(--ink); }
+.options label:has(:checked) input { accent-color: var(--tint); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.options label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.options input:focus-visible { outline-offset: 1px; outline-color: currentColor; }
+.check.invalid { background: var(--tint); }
+.validation-message { grid-column: 1 / -1; color: var(--accent-dark); font-size: .9rem; font-weight: 650; }
+.actions { background: var(--tint); }
+button { padding: .65rem 1.15rem; border: 1px solid var(--accent); border-radius: .65rem; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: var(--accent-dark); }
+#feedback { margin-top: .65rem; color: var(--muted); }
+#feedback:empty { display: none; }
+
+@media (max-width: 62rem) {
+  .check { grid-template-columns: 1fr; }
+}
+@media (max-width: 55rem) {
+  .layout { display: block; }
+  nav { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); max-height: none; margin-bottom: 1rem; }
+  nav strong { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 30rem) {
+  .meta { grid-template-columns: 1fr; }
+}
+@media (forced-colors: active) {
+  nav a { border-color: ButtonText; }
+  nav a[aria-current="location"] { outline: 2px solid Highlight; outline-offset: -3px; }
+  .options label:has(:checked) { border-color: Highlight; }
+}
+@media print {
+  body, .hero, .progress-panel, .panel h2 { background: #fff; color: #211836; box-shadow: none; }
+  .hero p { color: #211836; }
+  nav, .actions { display: none; }
+  .layout { display: block; }
+  .check { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>UI Developer Checklist</h1>
+      <p>Check your UI changes before opening a pull request.</p>
+    </div>
+    <div class="progress-panel">
+      <strong>Progress</strong>
+      <progress id="progress" aria-label="Checklist progress"></progress>
+      <div id="metrics"></div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Checklist sections" id="navigation"><strong>Sections</strong></nav>
+    <form id="review">
+      <section class="panel" aria-labelledby="project-title">
+        <h2 id="project-title">Project details</h2>
+        <div class="meta">
+          <label>Developer name <span aria-hidden="true">*</span><input name="developer" autocomplete="name" required></label>
+          <label>Work email <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
+          <label>Project or page <span aria-hidden="true">*</span><input name="project" required></label>
+          <label>Ticket or PR link<input name="ticket"></label>
+        </div>
+      </section>
+      <div id="checklist"></div>
+      <section class="panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Review notes</h2>
+        <div class="notes">
+          <label for="notes">Notes or evidence links (optional)</label>
+          <textarea id="notes" name="notes" placeholder="Example: Focus ring missing in the checkout dialog."></textarea>
+          <p class="help">Add details for checks that need a fix or do not apply.</p>
+        </div>
+      </section>
+      <section class="panel actions">
+        <button type="submit">Download CSV</button>
+        <p id="feedback" role="status"></p>
+      </section>
+    </form>
+  </div>
+</main>
+<script>
+const sections = [
+  {
+    name: "Layout & Styling",
+    checks: [
+      "Match the approved design for spacing, typography, colors, and alignment.",
+      "Check the layout at mobile, tablet, and desktop widths.",
+      "Check long text, empty content, and narrow containers for clipping or overflow.",
+      "Verify hover, focus, active, and disabled states."
+    ]
+  },
+  {
+    name: "Components & Forms",
+    checks: [
+      "Test interactions such as menus, tabs, dialogs, and accordions.",
+      "Check loading, empty, error, and success states where they apply.",
+      "Use clear labels, input types, validation messages, and submission feedback.",
+      "Prevent duplicate submissions while a request is in progress.",
+      "Verify that links and buttons perform the expected action."
+    ]
+  },
+  {
+    name: "Accessibility",
+    checks: [
+      "Use semantic HTML and a logical heading order.",
+      "Check keyboard navigation, visible focus, and focus order.",
+      "Give meaningful images alt text and use empty alt text for decorative images.",
+      "Check text and control contrast, and avoid using color alone to convey meaning.",
+      "Verify labels and error messages are associated with their inputs.",
+      "Check the layout at 200% zoom and respect reduced-motion preferences."
+    ]
+  },
+  {
+    name: "Images & Performance",
+    checks: [
+      "Serve appropriately sized images and use WebP or AVIF where supported.",
+      "Set image dimensions to prevent layout shifts.",
+      "Lazy-load off-screen images and load the main hero image promptly.",
+      "Check that fonts and UI assets load without missing or duplicate requests.",
+      "Check for slow rendering and unexpected layout shifts."
+    ]
+  },
+  {
+    name: "Browser & Code Checks",
+    checks: [
+      "Test the UI in supported browsers and on a touch device.",
+      "Check the console for errors and the Network panel for missing assets.",
+      "Remove unused CSS, scripts, and imports.",
+      "Follow project conventions and reuse shared components and styles.",
+      "Verify the rendered page title and meta tags when they are part of the UI task."
+    ]
+  },
+  {
+    name: "AEM UI",
+    checks: [
+      "Compare AEM Author Preview and Publish for layout, styles, and interactions.",
+      "Test dialog content, empty fields, long text, and rich text output.",
+      "Check image crops and layout in narrow and wide responsive grid columns.",
+      "Verify that component variants and multiple instances work independently.",
+      "Check that author controls and placeholders remain usable and ClientLib assets load."
+    ]
+  }
+];
+const statuses = ["Done", "Needs Fix", "N/A"];
+const form = document.querySelector("#review");
+const list = document.querySelector("#checklist");
+const nav = document.querySelector("#navigation");
+const progress = document.querySelector("#progress");
+const metrics = document.querySelector("#metrics");
+const feedback = document.querySelector("#feedback");
+const checks = [];
+const sectionCounters = [];
+const navigationSections = [];
+let missingCheck = null;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+for (const [sectionIndex, section] of sections.entries()) {
+  const id = "section-" + (sectionIndex + 1);
+  const panel = element("section", "panel");
+  panel.id = id;
+  const heading = element("h2", "", section.name);
+  heading.id = id + "-title";
+  panel.setAttribute("aria-labelledby", heading.id);
+  panel.append(heading);
+  const link = element("a");
+  link.href = "#" + id;
+  const count = element("span", "section-count");
+  link.append(element("span", "", section.name), count);
+  nav.append(link);
+  navigationSections.push({ link, panel });
+  sectionCounters.push({ count, name: section.name, total: section.checks.length });
+
+  for (const name of section.checks) {
+    const key = "check-" + (checks.length + 1);
+    const row = element("div", "check");
+    const caption = element("div", "check-name", name);
+    caption.id = key + "-label";
+    const options = element("div", "options");
+    options.setAttribute("role", "radiogroup");
+    options.setAttribute("aria-labelledby", caption.id);
+    options.setAttribute("aria-required", "true");
+    for (const status of statuses) {
+      const label = element("label");
+      const radio = element("input");
+      radio.type = "radio";
+      radio.name = key;
+      radio.value = status;
+      label.append(radio, document.createTextNode(status));
+      options.append(label);
+    }
+    row.append(caption, options);
+    panel.append(row);
+    checks.push({ key, name, category: section.name, row, options });
+  }
+  list.append(panel);
+}
+
+let activeLink;
+function setActiveLink(link) {
+  if (link === activeLink) return;
+  activeLink?.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "location");
+  activeLink = link;
+}
+
+function updateActiveSection() {
+  const current = navigationSections.findLast(({ panel }) =>
+    panel.getBoundingClientRect().top <= window.innerHeight * .25
+  );
+  setActiveLink((current ?? navigationSections[0]).link);
+}
+
+function selectLinkedSection() {
+  const linkedSection = navigationSections.find(({ link }) => link.hash === location.hash);
+  if (linkedSection) setActiveLink(linkedSection.link);
+  else updateActiveSection();
+}
+
+window.addEventListener("scroll", updateActiveSection, { passive: true });
+window.addEventListener("resize", updateActiveSection);
+window.addEventListener("hashchange", selectLinkedSection);
+selectLinkedSection();
+
+progress.max = checks.length;
+function updateProgress() {
+  const answered = new Map();
+  const values = checks.map(({ key, category }) => {
+    const value = form.elements.namedItem(key).value;
+    if (value) answered.set(category, (answered.get(category) ?? 0) + 1);
+    return value;
+  });
+  for (const { count, name, total } of sectionCounters) {
+    count.textContent = (answered.get(name) ?? 0) + "/" + total;
+  }
+  const count = status => values.filter(value => value === status).length;
+  progress.value = values.filter(Boolean).length;
+  metrics.textContent = progress.value + " of " + checks.length + " answered · " +
+    count("Done") + " done · " + count("Needs Fix") + " need a fix · " + count("N/A") + " N/A";
+}
+form.addEventListener("change", event => {
+  updateProgress();
+  feedback.textContent = "";
+  if (missingCheck?.key === event.target.name) {
+    missingCheck.row.classList.remove("invalid");
+    missingCheck.options.removeAttribute("aria-invalid");
+    missingCheck.options.removeAttribute("aria-describedby");
+    missingCheck.message.remove();
+    missingCheck = null;
+  }
+});
+updateProgress();
+
+function csvCell(value) {
+  const text = String(value ?? "");
+  const safe = /^[\s]*[=+@-]|^[\r\n\t]/.test(text) ? "'" + text : text;
+  return '"' + safe.replaceAll('"', '""') + '"';
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const answers = new FormData(form);
+  const nextMissing = checks.find(({ key }) => !answers.has(key));
+  if (nextMissing) {
+    missingCheck = nextMissing;
+    nextMissing.row.classList.add("invalid");
+    nextMissing.options.setAttribute("aria-invalid", "true");
+    if (!nextMissing.message) {
+      nextMissing.message = element("span", "validation-message", "Choose a status to continue.");
+      nextMissing.message.id = nextMissing.key + "-error";
+    }
+    nextMissing.options.setAttribute("aria-describedby", nextMissing.message.id);
+    nextMissing.row.append(nextMissing.message);
+    feedback.textContent = "Choose an option for " + nextMissing.name + ".";
+    nextMissing.options.querySelector("input").focus();
+    return;
+  }
+  const rows = [
+    ["Developer", answers.get("developer")],
+    ["Email", answers.get("email")],
+    ["Project or page", answers.get("project")],
+    ["Ticket or PR link", answers.get("ticket")],
+    ["Review notes", answers.get("notes")],
+    [],
+    ["Category", "Check", "Status"],
+    ...checks.map(({category, name, key}) => [category, name, answers.get(key)])
+  ];
+  const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], {type:"text/csv;charset=utf-8"}));
+  const download = element("a");
+  download.href = url;
+  download.download = "Frontend_WCAG_Review.csv";
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  feedback.textContent = "Report downloaded.";
+});
+</script>
+</body>
+</html>
